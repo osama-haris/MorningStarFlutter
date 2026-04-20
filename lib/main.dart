@@ -65,13 +65,7 @@ void main() async {
         (token == null || token.isEmpty) ? AppRoutes.login : AppRoutes.home;
   }
 
-  runApp(
-      ChangeNotifierProvider(
-        create: (_) => ConnectivityProvider()..startMonitoring(),
-        child: MyApp(initialRoute: initialRoute),
-      ));
-
-      // MyApp(initialRoute: initialRoute));
+  runApp(MyApp(initialRoute: initialRoute));
 }
 
 class MyApp extends StatefulWidget {

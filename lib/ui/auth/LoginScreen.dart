@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -26,7 +25,6 @@ import '../../bloc/resend_otp/resend_otp_block.dart';
 import '../../bloc/verify_otp/verifyOtp_bloc.dart';
 import '../../network_config/dio/api_service.dart';
 import '../../network_config/repositories/auth_repository.dart';
-import '../../utils/NetworkUtils.dart';
 import '../../utils/user_data_prefs.dart';
 import '../../widget/AuthTextField.dart';
 import '../Subscription/SubscriptionScreen.dart';
@@ -221,7 +219,6 @@ class _LoginScreenState extends State<LoginScreen> {
 
                     Stack(
                       children: [
-                        // Login Button with BlocConsumer
                         BlocConsumer<LoginBloc, LoginState>(
                           listener: (context, state) async {
                             if (state is LoginSuccess) {
@@ -238,14 +235,6 @@ class _LoginScreenState extends State<LoginScreen> {
                               await TokenStorage().saveRefreshToken(
                                 state.data.refreshToken,
                               );
-
-                              print(
-                                "ACCESS TOKEN FROM STORAGE: ${await TokenStorage().getAccessToken()}",
-                              );
-                              print(
-                                "REFRESH TOKEN FROM STORAGE: ${await TokenStorage().getRefreshToken()}",
-                              );
-
                               await UserPrefsHelper.setAuthData(state.data);
 
                               final userData = state.data.data;

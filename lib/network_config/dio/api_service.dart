@@ -1,7 +1,6 @@
 import 'dart:convert';
 
 import 'package:dio/dio.dart';
-import 'package:morningstar/widget/NoInternet.dart';
 
 import '../../utils/Config.dart';
 import 'api_exception.dart';

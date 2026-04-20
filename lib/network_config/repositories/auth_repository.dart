@@ -1,12 +1,9 @@
-import 'package:morningstar/bloc/forget_password/forgetpassword_event.dart';
 import 'package:morningstar/bloc/socialLogin/SocialLoginEvent.dart';
 import 'package:morningstar/models/ForgetPasswordResponse.dart';
 import 'package:morningstar/models/auth_response.dart';
 import 'package:morningstar/models/login_response.dart';
-import 'package:morningstar/models/requests/change_password_request.dart';
 import 'package:morningstar/models/requests/forgot_password_request.dart';
 import 'package:morningstar/models/requests/login_request.dart';
-import 'package:morningstar/models/requests/logout_request.dart';
 import 'package:morningstar/models/requests/register_request.dart';
 import 'package:morningstar/models/requests/reset_password_request.dart';
 import 'package:morningstar/models/requests/verify_otp.dart';
@@ -16,7 +13,6 @@ import '../../bloc/change_password/change_password_event.dart';
 import '../../bloc/logout/logout_event.dart';
 import '../../models/SocailUserResponse.dart';
 import '../../models/requests/update_profile_request.dart';
-import '../../models/user_detailResponse.dart';
 import '../../utils/Config.dart';
 import '../dio/api_service.dart';
 import '../dio/api_response.dart';
@@ -70,14 +66,6 @@ class AuthRepository {
     );
   }
 
-  // Future<ApiResponse<dynamic>> forgotPassword(ForgotPasswordRequest request) {
-  //   return _api.request<dynamic>(
-  //     path: Config.FORGOT_PASSWORD,
-  //     method: ApiMethod.post,
-  //     body: request.toDynamic(), // specify POST here
-  //     parser: (json) => json,
-  //   );
-  // }
   Future<ApiResponse<ForgetPasswordResponse>> forgotPassword(
     ForgotPasswordRequest request,
   ) {

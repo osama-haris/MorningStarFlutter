@@ -13,6 +13,7 @@ import '../../bloc/sign_up/signUp_event.dart';
 import '../../bloc/verify_otp/verifyOtp_bloc.dart';
 import '../../network_config/dio/api_service.dart';
 import '../../network_config/repositories/auth_repository.dart';
+import '../../utils/Password_Validation_Helper.dart';
 import '../../widget/AuthTextField.dart';
 import 'OtpScreen.dart'; // EmailAuthTextField & PasswordAuthTextField available
 
@@ -114,7 +115,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                             style: TextStyle(
                               fontSize: 24,
                               fontWeight: FontWeight.w400,
-                              color: Colors.black.withOpacity(.87),
+                              color: Colors.black.withValues(alpha: .87),
                               fontFamily:
                                   'assets/fonts/Manrope/Manrope-Bold.ttf',
                             ),
@@ -267,6 +268,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       lockAsset: 'assets/images/pngs/lock.png',
                       eyeAsset: 'assets/images/pngs/eye_open.png',
                       eyeOffAsset: 'assets/images/pngs/eye_slash.png',
+                      validator: validateStrongPassword,
+
                       minLength: 6,
                     ),
                     const SizedBox(height: 18),

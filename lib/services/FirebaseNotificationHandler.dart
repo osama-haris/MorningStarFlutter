@@ -34,11 +34,7 @@ class FirebaseNotificationHandler {
   /// Get Device Token
   static Future<void> _getFCMToken() async {
     String? token = await _messaging.getToken();
-
     print("FCM TOKEN 👉 $token");
-
-    /// Yahan backend API call karo
-    /// sendTokenToServer(token);
   }
 
   /// Foreground Notification
